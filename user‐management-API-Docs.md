@@ -122,6 +122,10 @@ Authorization: Bearer a.3f8f961077b54e0e76251dafd678qw34af00adf7d4418b2524bc2334
 ```
 
 ## Refresh Access API
+### Request Prefix
+```
+https://user-management.zeal.wtf/api/
+```
 ### Request
 ```
 POST /auth/refresh
@@ -165,6 +169,10 @@ There are three types of responses.
 ```
 
 ## Logout API
+### Request Prefix
+```
+https://user-management.zeal.wtf/api/
+```
 ### Request
 ```
 POST /auth/logout
@@ -187,10 +195,7 @@ There are three types of responses.
 ##### 200 Ok
 ```
 {
-    "id": "12",
-    "username": "unknown_user",
-    "email": "unknown_user@gmail.com",
-    "active": "1"
+    "message": "Logout Success"
 }
 ```
 ##### 400 Bad Request
@@ -224,6 +229,7 @@ POST /auth/update
 | `Username` | Any username without space and must be alpha numeric. some symbols are allowed |
 | `Email` | Email id of user to which verification is sent. Must be valid one |
 | `Password` | Any password greater than 8 characters |
+| `Bearer Token` | Need to provide the access token as a bearer token which generated during the login |
 
 ### Response
 There are three types of responses.
@@ -381,7 +387,49 @@ There are three types of responses.
 }
 ```
 
+## Delete API
+### Request Prefix
+```
+https://user-management.zeal.wtf/api/
+```
+### Request
+```
+POST /auth/delete
+```
+### Form Data
+| Attribute | Description |
+| -------- | ------- |
+| `username` | username of logged user |
+| `Bearer Token` | Need to provide the access token as a bearer token which generated during the login |
 
+### Response
+There are three types of responses.
+| Status code | Description |
+| -------- | ------- |
+| 200 | Login Ok, `token` should be retuned in response |
+| 400 | Bad request format or not all attributes are provided. |
+| 403 | Expired token |
+
+#### Response Examples
+##### 200 Ok
+```
+{
+    "message": "Account Deletion Success"
+}
+```
+##### 400 Bad Request
+```
+{
+    "error": "Bad request"
+}
+```
+
+##### 406 Conflict
+```
+{
+    "error": "Unauthorized"
+}
+```
 
 
 
